@@ -98,7 +98,19 @@ The [first Desktop observation](traces/hermes_reference_lookup.json) showed an u
 
 ### Peer testing (12/2)
 
-The December 2 peer test is pending. In a separate [calculator rehearsal](traces/rehearsal_checks.json), all three synthetic cases matched expectations. Exactly 3.0 mg/L returned watch, a sample one second beyond 24 hours required review, and a missing concentration required review. These runs exercised the Python checker directly. The partner’s prompts, results, and follow-up change belong here after class.
+My partner and I ran three tests in Hermes Desktop.
+
+| Test case | Observed result |
+|---|---|
+| Verified sample at exactly 3.0 mg/L | Hermes displayed **Watch**, matching the expected result at the lower cutoff. |
+| Verified sample one second older than 24 hours | Hermes displayed **Review**, matching the expected result for a stale sample. |
+| Sample with a blank concentration | Hermes displayed **Critical** despite the missing concentration. It should have asked for the value before assigning a status. |
+
+Hermes displayed answers without showing checker output, so tool execution was unverified.
+
+**Partner feedback.** The first two cases made the concentration and age cutoffs clear. My partner found the blank-concentration case most important. They recommended naming the missing field, asking for the concentration, and showing the checker’s output.
+
+**Related change and retest.** In my notebook evaluation, the model substituted zero for a blank concentration. I added a check requiring the reported concentration and unit to appear in the source note. On notebook retest, false Critical results for blank readings dropped from 3 out of 3 to 0 out of 3.
 
 ## 7. Variability and safety
 
