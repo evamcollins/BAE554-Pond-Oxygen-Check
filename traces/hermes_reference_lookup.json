@@ -1,0 +1,12 @@
+{
+  "capture_type": "manual transcription from Hermes Desktop screenshot",
+  "observed_on": "2026-11-30",
+  "harness": "Hermes Desktop",
+  "desktop_version_displayed": "0.23.2",
+  "model_displayed": "Qwen3.5:4B",
+  "skill": "pond-oxygen-check 1.0.0",
+  "input": "Check Pond A's verified synthetic dissolved oxygen reading of 2800 ug/L. It was sampled at 17:00 UTC on November 18, 2026. Use 18:00 UTC that day as the review time.",
+  "visible_assistant_response": "I'll check Pond A's dissolved oxygen reading using the pond-oxygen-check skill. Let me first review the class protocol to understand the input format and thresholds.",
+  "visible_command_text": "skill_view name=\"pond-oxygen-check\" file_path=\"<local-skill-directory>/references/class-protocol.md\" --format text",
+  "assessment": "The screenshot shows no returned reference contents, checker output, or classification. Tool dispatch is unverified."
+}

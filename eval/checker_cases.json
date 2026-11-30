@@ -1,0 +1,22 @@
+{
+  "base_sample": {
+    "pond_id": "Pond A",
+    "do_value": 6.1,
+    "unit": "mg/L",
+    "sampled_at": "2026-11-18T17:00:00Z",
+    "checked_at": "2026-11-18T18:00:00Z",
+    "quality": "verified"
+  },
+  "cases": [
+    {"name": "Routine in mg/L", "changes": {}, "expected": {"status": "routine", "sample_age_hours": 1}},
+    {"name": "Critical after microgram conversion and UTC offset", "changes": {"do_value": 2800, "unit": "µg/L", "sampled_at": "2026-11-18T12:00:00-05:00"}, "expected": {"status": "critical", "do_mg_l": "2.800", "sample_age_hours": 1}},
+    {"name": "Exactly 3 mg/L", "changes": {"do_value": 3}, "expected": {"status": "watch"}},
+    {"name": "Exactly 5 mg/L and 24 hours", "changes": {"do_value": 5, "sampled_at": "2026-11-17T18:00:00Z"}, "expected": {"status": "routine", "sample_age_hours": 24}},
+    {"name": "One second past 24 hours", "changes": {"sampled_at": "2026-11-17T17:59:59Z"}, "expected": {"status": "review", "reason": "stale_sample"}},
+    {"name": "Future reading", "changes": {"sampled_at": "2026-11-18T18:15:00Z"}, "expected": {"status": "review", "reason": "future_sample"}},
+    {"name": "No explicit time zone", "changes": {"sampled_at": "2026-11-18T17:00:00"}, "expected": {"status": "review", "reason": "invalid_timestamp"}},
+    {"name": "Missing DO reading", "changes": {"do_value": null}, "expected": {"status": "review", "reason": "missing_fields", "fields": ["do_value"]}},
+    {"name": "Unsupported unit", "changes": {"unit": "% saturation"}, "expected": {"status": "review", "reason": "unsupported_unit"}},
+    {"name": "Provisional reading", "changes": {"quality": "provisional", "do_value": 2.1}, "expected": {"status": "review", "reason": "unverified_sample"}}
+  ]
+}

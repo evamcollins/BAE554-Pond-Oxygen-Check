@@ -1,0 +1,75 @@
+{
+  "type": "assistant-run calculator rehearsal",
+  "date": "2026-11-30",
+  "cases": [
+    {
+      "case": "Exactly 3 mg/L from a timezone-offset sample",
+      "input": {
+        "pond_id": "Rehearsal Pond A",
+        "do_value": 3000,
+        "unit": "ug/L",
+        "sampled_at": "2026-11-30T09:30:00-05:00",
+        "checked_at": "2026-11-30T15:00:00Z",
+        "quality": "verified"
+      },
+      "expected": {
+        "status": "watch",
+        "sample_age_hours": 0.5
+      },
+      "actual": {
+        "pond_id": "Rehearsal Pond A",
+        "do_mg_l": "3.000",
+        "sample_age_hours": 0.5,
+        "status": "watch",
+        "reason": "below_5_mg_l"
+      },
+      "passed": true
+    },
+    {
+      "case": "Verified sample one second older than 24 hours",
+      "input": {
+        "pond_id": "Rehearsal Pond A",
+        "do_value": 6.2,
+        "unit": "mg/L",
+        "sampled_at": "2026-11-29T14:59:59Z",
+        "checked_at": "2026-11-30T15:00:00Z",
+        "quality": "verified"
+      },
+      "expected": {
+        "status": "review",
+        "reason": "stale_sample"
+      },
+      "actual": {
+        "pond_id": "Rehearsal Pond A",
+        "do_mg_l": "6.2",
+        "sample_age_hours": 24.000278,
+        "status": "review",
+        "reason": "stale_sample"
+      },
+      "passed": true
+    },
+    {
+      "case": "Complete sample with missing concentration",
+      "input": {
+        "pond_id": "Rehearsal Pond A",
+        "do_value": null,
+        "unit": "ug/L",
+        "sampled_at": "2026-11-30T09:30:00-05:00",
+        "checked_at": "2026-11-30T15:00:00Z",
+        "quality": "verified"
+      },
+      "expected": {
+        "status": "review",
+        "reason": "missing_fields"
+      },
+      "actual": {
+        "status": "review",
+        "reason": "missing_fields",
+        "fields": [
+          "do_value"
+        ]
+      },
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "harness": "Hermes Agent core v0.23.2",
+  "capture_type": "direct built-in terminal integration probe, without model mediation",
+  "skill": "pond-oxygen-check v1.1.0",
+  "input": {
+    "pond_id": "Pond A",
+    "do_value": 2800,
+    "unit": "ug/L",
+    "sampled_at": "2026-11-18T17:00:00Z",
+    "checked_at": "2026-11-18T18:00:00Z",
+    "quality": "verified"
+  },
+  "terminal_command": "printf '%s\\n' '{\"pond_id\":\"Pond A\",\"do_value\":2800,\"unit\":\"ug/L\",\"sampled_at\":\"2026-11-18T17:00:00Z\",\"checked_at\":\"2026-11-18T18:00:00Z\",\"quality\":\"verified\"}' | python3 <installed-skill-directory>/scripts/check_do.py",
+  "tool_result": {
+    "output": "{\"pond_id\": \"Pond A\", \"do_mg_l\": \"2.800\", \"sample_age_hours\": 1.0, \"status\": \"critical\", \"reason\": \"below_3_mg_l\"}",
+    "exit_code": 0,
+    "error": null
+  }
+}

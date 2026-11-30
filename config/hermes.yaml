@@ -1,0 +1,20 @@
+# Sanitized excerpt of the actual Windows Hermes profile configuration.
+# Credentials, private paths, and unrelated settings were omitted.
+model:
+  default: qwen3.5:4b
+  provider: ollama-launch
+  base_url: http://127.0.0.1:11434/v1
+terminal:
+  backend: local
+  timeout: 180
+  lifetime_seconds: 300
+  process_wait_auto_notify: true
+toolsets:
+- hermes-cli
+- web
+platform_toolsets:
+  cli:
+  - hermes-cli
+agent:
+  reasoning_effort: medium
+  max_turns: 500

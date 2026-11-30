@@ -1,0 +1,14 @@
+{
+  "server": "llama.cpp b12864 (2924a0e26)",
+  "host": "http://127.0.0.1:8080",
+  "model": "qwen3-1.7b-q4_k_m",
+  "model_file": "Qwen3-1.7B-Q4_K_M.gguf",
+  "model_source": "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF",
+  "model_sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+  "parameter_count_class": "1.7B",
+  "quantization": "Q4_K_M",
+  "context_tokens": 4096,
+  "temperature": 0.3,
+  "trial_seeds": [1001, 1002, 1003],
+  "model_reasoning_budget": 0
+}

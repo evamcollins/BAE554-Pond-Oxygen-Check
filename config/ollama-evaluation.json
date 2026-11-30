@@ -1,0 +1,7 @@
+{
+  "host": "http://127.0.0.1:11434",
+  "model": "qwen3:4b",
+  "temperature": 0.3,
+  "repeats": 3,
+  "context": 4096
+}

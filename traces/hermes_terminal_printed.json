@@ -1,0 +1,15 @@
+{
+  "capture_type": "manual transcription from Hermes Desktop screenshot",
+  "observed_on": "2026-11-30",
+  "harness": "Hermes Desktop",
+  "desktop_version_displayed": "0.23.2",
+  "model_displayed": "Qwen3.5:4B",
+  "skill": "pond-oxygen-check 1.1.0",
+  "input": "Check Pond A's verified synthetic dissolved oxygen reading of 2800 ug/L. It was sampled at 17:00 UTC on November 18, 2026. Use 18:00 UTC that day as the review time.",
+  "visible_assistant_response": "I'll run the pond oxygen check using the provided data and the skill's instructions. Running Terminal Command: <command invoking check_do.py>. Command executed via terminal tool.",
+  "follow_up_probe": {
+    "input": "Use the terminal tool to run python --version. Wait for the tool result and report the exact output.",
+    "visible_assistant_response": "python --version"
+  },
+  "assessment": "The reference step disappeared. The visible tool claims were followed by neither checker output nor a Python version. The end-to-end result remains unverified."
+}
