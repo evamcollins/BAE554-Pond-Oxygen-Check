@@ -164,4 +164,4 @@ The [evaluation notebook](eval/Evaluate_Pond_Oxygen.ipynb) calls the same runner
 | `eval/` | Case set, checkers, tests, notebook, and agent runner |
 | `traces/` | Model run evidence and transcribed Desktop failures |
 
-ChatGPT assisted with drafting and testing the skill, code, and report.
+ChatGPT GPT-6.2 Sol Medium assisted with drafting and testing the skill, code, and report.
