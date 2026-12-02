@@ -1,5 +1,7 @@
 # Pond Oxygen Check
 
+**[Watch the two-minute demo video](demo/Pond_Oxygen_Check_Demo.mp4?raw=true)** · [Demo run traces](traces/demo_runs.jsonl)
+
 **BAE 554 Final Project · Fall 2026 · Eva Collins**
 
 Pond Oxygen Check reviews synthetic dissolved-oxygen readings for a student pond-monitoring team and flags samples that need human review.
