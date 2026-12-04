@@ -1,6 +1,6 @@
 # Pond Oxygen Check
 
-**[Watch the two-minute demo video](demo/Pond_Oxygen_Check_Demo.mp4?raw=true)** · [Demo run traces](traces/demo_runs.jsonl)
+[Demo run traces](traces/demo_runs.jsonl)
 
 **BAE 554 Final Project · Fall 2026 · Eva Collins**
 
